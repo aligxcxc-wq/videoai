@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0EA5E9">
+<link rel="manifest" href="manifest.json">
+<title>General ai</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--b1:#2DD4BF;--b2:#0EA5E9;--b3:#1E3A8A;--accent:#FBBF24;--base:#0B1220;--card:#111827;--text:#E5E7EB;--muted:#9CA3AF}
+body{font-family:system-ui,-apple-system,Tahoma,sans-serif;background:var(--base);color:var(--text);min-height:100vh;line-height:1.5}
+.app{max-width:520px;margin:0 auto;padding:16px 16px 100px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);padding:14px 16px;margin:-16px -16px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--b1),var(--b2) 55%,var(--b3));display:grid;place-items:center;font-size:18px}
+.status{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 8px #10B981}
+.dot.off{background:#EF4444;box-shadow:0 0 8px #EF4444}
+.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;margin-bottom:14px}
+.hint{font-size:12px;color:var(--muted);margin-bottom:12px}
+.quality{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.q-btn{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 8px;cursor:pointer;color:var(--text);text-align:center;transition:.2s;font-family:inherit}
+.q-btn:active{transform:scale(.96)}
+.q-btn.active{background:linear-gradient(135deg,rgba(45,212,191,.18),rgba(14,165,233,.18));border-color:var(--b2)}
+.q-emoji{font-size:22px;display:block;margin-bottom:4px}
+.q-name{font-size:12px;font-weight:700;display:block}
+.q-price{font-size:10px;color:var(--accent);margin-top:3px;display:block}
+textarea,input[type=text],input[type=password]{width:100%;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;color:var(--text);font-size:15px;font-family:inherit;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--b2)}
+textarea{min-height:110px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--muted)}
+.btn{width:100%;padding:15px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:.2s;color:#fff}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--b1),var(--b2))}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:rgba(255,255,255,.06);margin-top:8px}
+.btn-sm{padding:10px;font-size:13px}
+.result{display:none;margin-top:16px}
+.result.show{display:block}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.meta{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+.loading{display:none;text-align:center;padding:20px}
+.loading.show{display:block}
+.spinner{width:44px;height:44px;margin:0 auto 14px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--b2);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:13px;color:var(--muted)}
+.alert{padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:14px;display:none}
+.alert.show{display:block}
+.alert.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#FCA5A5}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.g-item{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:9/16;cursor:pointer}
+.g-item video{width:100%;height:100%;object-fit:cover}
+.g-del{position:absolute;top:6px;left:6px;width:26px;height:26px;background:rgba(0,0,0,.7);border:none;border-radius:50%;color:#fff;font-size:13px;cursor:pointer;display:grid;place-items:center}
+.empty{text-align:center;padding:30px;color:var(--muted);font-size:13px}
+.login{position:fixed;inset:0;z-index:100;background:var(--base);display:grid;place-items:center;padding:24px}
+.login.hide{display:none}
+.login-box{width:100%;max-width:340px;text-align:center}
+.login-box .logo-icon{width:72px;height:72px;font-size:36px;margin:0 auto 18px;border-radius:20px}
+.login-box h1{font-size:26px;margin-bottom:6px}
+.login-box p{color:var(--muted);font-size:14px;margin-bottom:24px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(11,18,32,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.08);display:flex;max-width:520px;margin:0 auto}
+.tab{flex:1;padding:12px;background:none;border:none;cursor:pointer;color:var(--muted);font-size:11px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab.active{color:var(--b2)}
+.tab-ico{font-size:20px}
+.page{display:none}
+.page.active{display:block}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <div class="login-box">
+      <div class="logo-icon">🎬</div>
+          <h1>General ai</h1>
+              <p>أدخل كلمة المرور للدخول</p>
+                  <input type="password" id="pass" placeholder="كلمة المرور" autocomplete="off">
+                      <button class="btn btn-primary" style="margin-top:14px" onclick="doLogin()">دخول</button>
+                          <div class="alert err" id="loginErr" style="margin-top:14px"></div>
+                            </div>
+                            </div>
+                            <div class="app">
+                              <header>
+                                  <div class="logo"><div class="logo-icon">🎬</div><span>General ai</span></div>
+                                      <div class="status"><span class="dot" id="dot"></span><span id="statusTxt">متصل</span></div>
+                                        </header>
+                                          <div class="alert err" id="alert"></div>
+                                            <div class="page active" id="pageGen">
+                                                <div class="card">
+                                                      <h2>🎯 اختر الجودة</h2>
+                                                            <div class="quality">
+                                                                    <button class="q-btn active" data-model="ltx" onclick="pickModel(this)"><span class="q-emoji">⚡</span><span class="q-name">سريع</span><span class="q-price">$0.02</span></button>
+                                                                            <button class="q-btn" data-model="mochi" onclick="pickModel(this)"><span class="q-emoji">🎬</span><span class="q-name">عالي</span><span class="q-price">$0.05</span></button>
+                                                                                    <button class="q-btn" data-model="hunyuan" onclick="pickModel(this)"><span class="q-emoji">🎥</span><span class="q-name">سينمائي</span><span class="q-price">$0.08</span></button>
+                                                                                          </div>
+                                                                                              </div>
+                                                                                                  <div class="card">
+                                                                                                        <h2>✍️ وصف الفيديو</h2>
+                                                                                                              <p class="hint">اكتب وصفاً بالإنجليزية لأفضل نتيجة</p>
+                                                                                                                    <textarea id="prompt" placeholder="cinematic shot of a cat flying through space, golden hour, 4k"></textarea>
+                                                                                                                          <label>الوصف السلبي</label>
+                                                                                                                                <input type="text" id="neg" value="low quality, blurry, distorted, watermark">
+                                                                                                                                      <button class="btn btn-primary" id="genBtn" style="margin-top:16px" onclick="generate()">🎬 توليد الفيديو</button>
+                                                                                                                                          </div>
+                                                                                                                                              <div class="loading" id="loading"><div class="spinner"></div><div class="loading-text" id="loadTxt">جارٍ التوليد...</div></div>
+                                                                                                                                                  <div class="result" id="result">
+                                                                                                                                                        <div class="card">
+                                                                                                                                                                <h2>✅ الفيديو جاهز</h2>
+                                                                                                                                                                        <video id="vid" controls autoplay loop playsinline></video>
+                                                                                                                                                                                <div class="meta" id="vidMeta"></div>
+                                                                                                                                                                                        <button class="btn btn-primary btn-sm" style="margin-top:12px" id="dlBtn">⬇️ تحميل</button>
+                                                                                                                                                                                                <button class="btn btn-ghost btn-sm" onclick="resetForm()">🔄 توليد جديد</button>
+                                                                                                                                                                                                      </div>
+                                                                                                                                                                                                          </div>
+                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                              <div class="page" id="pageGal">
+                                                                                                                                                                                                                  <div class="card">
+                                                                                                                                                                                                                        <h2>🖼️ معرض فيديوهاتي</h2>
+                                                                                                                                                                                                                              <div class="gallery" id="gallery"></div>
+                                                                                                                                                                                                                                    <div class="empty" id="empty">لا توجد فيديوهات بعد</div>
+                                                                                                                                                                                                                                        </div>
+                                                                                                                                                                                                                                          </div>
+                                                                                                                                                                                                                                          </div>
+                                                                                                                                                                                                                                          <div class="tabs">
+                                                                                                                                                                                                                                            <button class="tab active" onclick="showPage('Gen',this)"><span class="tab-ico">✨</span><span>توليد</span></button>
+                                                                                                                                                                                                                                              <button class="tab" onclick="showPage('Gal',this)"><span class="tab-ico">🖼️</span><span>المعرض</span></button>
+                                                                                                                                                                                                                                              </div>
+                                                                                                                                                                                                                                              <script>
+                                                                                                                                                                                                                                              const PASSWORD_HASH="dd7d2fc46b8aaec2bcfd1708a55e8f51923ee569a492e6228223f2b95067fd1b";
+                                                                                                                                                                                                                                              let currentModel="ltx";
+                                                                                                                                                                                                                                              const MODELS={ltx:{name:"LTX Video",cost:"$0.02"},mochi:{name:"Mochi 1",cost:"$0.05"},hunyuan:{name:"HunyuanVideo",cost:"$0.08"}};
+                                                                                                                                                                                                                                              async function sha256(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join(""))}
+                                                                                                                                                                                                                                              async function doLogin(){
+                                                                                                                                                                                                                                                const v=document.getElementById("pass").value;
+                                                                                                                                                                                                                                                  if(!v){showErr("loginErr","اكتب كلمة المرور");return}
+                                                                                                                                                                                                                                                    const h=await sha256(v);
+                                                                                                                                                                                                                                                      if(h===PASSWORD_HASH){sessionStorage.setItem("auth","1");document.getElementById("login").classList.add("hide");checkStatus()}
+                                                                                                                                                                                                                                                        else showErr("loginErr","كلمة المرور غير صحيحة ❌")
+                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                        if(sessionStorage.getItem("auth")==="1"){document.getElementById("login").classList.add("hide");checkStatus()}
+                                                                                                                                                                                                                                                        async function checkStatus(){
+                                                                                                                                                                                                                                                          try{const r=await fetch("api/generate?action=status");const d=await r.json();if(d.ok){document.getElementById("dot").className="dot";document.getElementById("statusTxt").textContent="متصل"}else throw 0}catch{document.getElementById("dot").className="dot off";document.getElementById("statusTxt").textContent="غير متصل"}
+                                                                                                                                                                                                                                                          }
+                                                                                                                                                                                                                                                          function pickModel(el){document.querySelectorAll(".q-btn").forEach(b=>b.classList.remove("active"));el.classList.add("active");currentModel=el.dataset.model}
+                                                                                                                                                                                                                                                          async function generate(){
+                                                                                                                                                                                                                                                            const p=document.getElementById("prompt").value.trim();
+                                                                                                                                                                                                                                                              if(!p){showErr("alert","اكتب وصفاً أولاً");return}
+                                                                                                                                                                                                                                                                const btn=document.getElementById("genBtn");btn.disabled=true;
+                                                                                                                                                                                                                                                                  document.getElementById("result").classList.remove("show");
+                                                                                                                                                                                                                                                                    document.getElementById("loading").classList.add("show");hideErr("alert");
+                                                                                                                                                                                                                                                                      const t0=Date.now();
+                                                                                                                                                                                                                                                                        const timer=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById("loadTxt").textContent="جارٍ التوليد ("+MODELS[currentModel].name+")... "+s+" ثانية"},1000);
+                                                                                                                                                                                                                                                                          try{
+                                                                                                                                                                                                                                                                              const r=await fetch("api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:currentModel,prompt:p,negative:document.getElementById("neg").value.trim()})});
+                                                                                                                                                                                                                                                                                  const d=await r.json();
+                                                                                                                                                                                                                                                                                      if(!r.ok||!d.video)throw new Error(d.error||"فشل التوليد");
+                                                                                                                                                                                                                                                                                          document.getElementById("vid").src=d.video;
+                                                                                                                                                                                                                                                                                              document.getElementById("dlBtn").onclick=()=>downloadVideo(d.video);
+                                                                                                                                                                                                                                                                                                  document.getElementById("vidMeta").textContent=MODELS[currentModel].name+" • "+Math.floor((Date.now()-t0)/1000)+" ثانية • "+(d.cost||"");
+                                                                                                                                                                                                                                                                                                      document.getElementById("result").classList.add("show");
+                                                                                                                                                                                                                                                                                                          saveToGallery(d.video,p,currentModel);checkStatus();
+                                                                                                                                                                                                                                                                                                            }catch(e){showErr("alert",e.message)}finally{clearInterval(timer);document.getElementById("loading").classList.remove("show");btn.disabled=false}
+                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                            function resetForm(){document.getElementById("result").classList.remove("show");document.getElementById("prompt").value="";window.scrollTo({top:0,behavior:"smooth"})}
+                                                                                                                                                                                                                                                                                                            async function downloadVideo(u){try{const r=await fetch(u);const b=await r.blob();const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="general_ai_"+Date.now()+".mp4";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}catch{window.open(u,"_blank")}}
+                                                                                                                                                                                                                                                                                                            function saveToGallery(u,p,m){const a=JSON.parse(localStorage.getItem("gal")||"[]");a.unshift({url:u,prompt:p,model:m,date:new Date().toISOString()});localStorage.setItem("gal",JSON.stringify(a.slice(0,30)));renderGallery()}
+                                                                                                                                                                                                                                                                                                            function delItem(i){const a=JSON.parse(localStorage.getItem("gal")||"[]");a.splice(i,1);localStorage.setItem("gal",JSON.stringify(a));renderGallery()}
+                                                                                                                                                                                                                                                                                                            function renderGallery(){const a=JSON.parse(localStorage.getItem("gal")||"[]");const g=document.getElementById("gallery");document.getElementById("empty").style.display=a.length?"none":"block";g.innerHTML=a.map((v,i)=>'<div class="g-item" onclick="window.open(\''+v.url+'\',\'_blank\')"><video src="'+v.url+'" muted playsinline></video><button class="g-del" onclick="event.stopPropagation();delItem('+i+')">✕</button></div>').join("")}
+                                                                                                                                                                                                                                                                                                            renderGallery();
+                                                                                                                                                                                                                                                                                                            function showPage(n,el){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));document.getElementById("page"+n).classList.add("active");el.classList.add("active")}
+                                                                                                                                                                                                                                                                                                            function showErr(id,m){const e=document.getElementById(id);e.textContent=m;e.classList.add("show","err")}
+                                                                                                                                                                                                                                                                                                            function hideErr(id){document.getElementById(id).classList.remove("show")}
+                                                                                                                                                                                                                                                                                                            if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+                                                                                                                                                                                                                                                                                                            </script>
+                                                                                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                                                                                            </html>
