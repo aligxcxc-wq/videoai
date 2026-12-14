@@ -1,12 +1,12 @@
 export const config = { runtime: 'edge' };
 
 const MODELS = {
-  ltx: "lightricks/ltx-video",
-    mochi: "genmoai/mochi-1",
-      hunyuan: "tencent/hunyuan-video"
+  ltx: "bytedance/seedance-1-lite",
+    mochi: "minimax/video-01",
+      hunyuan: "minimax/hailuo-02"
       };
 
-      const COSTS = { ltx: 0.02, mochi: 0.05, hunyuan: 0.08 };
+      const COSTS = { ltx: 0.05, mochi: 0.5, hunyuan: 0.5 };
 
       export default async function handler(req) {
         const token = process.env.REPLICATE_API_TOKEN;
@@ -25,7 +25,7 @@ const MODELS = {
                                 if (!prompt) return json({ error: "Prompt required" }, 400);
 
                                     const modelName = MODELS[model] || MODELS.ltx;
-                                        const cost = COSTS[model] || 0.02;
+                                        const cost = COSTS[model] || 0.05;
 
                                             const start = await fetch("https://api.replicate.com/v1/models/" + modelName + "/predictions", {
                                                   method: "POST",
@@ -38,7 +38,7 @@ const MODELS = {
                                                                           const pred = await start.json();
                                                                               let output = null, tries = 0;
 
-                                                                                  while (tries < 90) {
+                                                                                  while (tries < 150) {
                                                                                         await new Promise(r => setTimeout(r, 2000));
                                                                                               const s = await (await fetch("https://api.replicate.com/v1/predictions/" + pred.id, {
                                                                                                       headers: { "Authorization": "Token " + token }
