@@ -1,4 +1,4 @@
-export const config = { runtime: 'edge' };
+ export const config = { runtime: 'nodejs' };
 
 const COSTS = { fast: 0.05, audio: 0.30, cinematic: 0.50 };
 
