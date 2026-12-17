@@ -11,7 +11,18 @@ export default async function handler(req, res) {
                     const { prompt, language } = JSON.parse(body);
                         if (!prompt) return end(res, 400, { error:"Prompt required" });
 
-                            const sysPrompt = 'You are a professional prompt engineer for AI video generation. Convert the user input (Arabic or English) into a detailed, cinematic English prompt. Include subject, action, environment, lighting, camera motion, and quality keywords. Output ONLY the final English prompt, no explanations, no quotes. Max 80 words.';
+                            const sysPrompt = `You are a precise prompt engineer for AI video generation. Convert the user's description (Arabic or English) into a detailed English video prompt.
+
+                            STRICT RULES:
+                            1. The LOCATION/SETTING is the MOST important element. If the user mentions any place (garden, park, beach, forest, home, street, mountain, room, etc.), you MUST include that exact place in your output. NEVER replace it with "gym" or "indoor studio".
+                            2. Keep ALL elements the user wrote: subject, action, location, time of day, mood.
+                            3. Add ONLY: lighting, camera angle, quality keywords (cinematic, 4k, realistic, smooth motion).
+                            4. Do NOT invent a new location. Do NOT delete the user's location.
+                            5. Output ONLY the final English prompt. No quotes, no explanation, no intro. Max 70 words.
+
+                            Example:
+                            User: "رجل يرفع أثقال في حديقة المنزل"
+                            Output: "a man lifting weights in his home garden, outdoor backyard setting, green grass and plants around him, natural daylight, cinematic medium shot, realistic motion, 4k quality"`;
 
                                 const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+geminiKey, {
                                       method: 'POST',
@@ -19,7 +30,7 @@ export default async function handler(req, res) {
                                                   body: JSON.stringify({
                                                           contents: [{ parts: [{ text: prompt }] }],
                                                                   systemInstruction: { parts: [{ text: sysPrompt }] },
-                                                                          generationConfig: { temperature: 0.7, maxOutputTokens: 300 }
+                                                                          generationConfig: { temperature: 0.5, maxOutputTokens: 300 }
                                                                                 })
                                                                                     });
                                                                                         const d = await r.json();
