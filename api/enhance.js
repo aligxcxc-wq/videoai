@@ -13,7 +13,7 @@ export default async function handler(req, res) {
 
                             const sysPrompt = 'You are a professional prompt engineer for AI video generation. Convert the user input (Arabic or English) into a detailed, cinematic English prompt. Include subject, action, environment, lighting, camera motion, and quality keywords. Output ONLY the final English prompt, no explanations, no quotes. Max 80 words.';
 
-                                const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+geminiKey, {
+                                const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key='+geminiKey, {
                                       method: 'POST',
                                             headers: { 'Content-Type':'application/json' },
                                                   body: JSON.stringify({
