@@ -1,111 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>General ai</title>
-    <style>
-:root{--bg:#080d18;--panel:#111a2a;--panel2:#172338;--line:#263650;--muted:#91a1b8;--text:#f4f7fc;--blue:#6d8cff;--cyan:#42d6cf;--green:#3bd6a0}
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,'Segoe UI',Tahoma,sans-serif}
-body{background:radial-gradient(ellipse at 50% -20%,#1c3155 0%,#0b1322 42%,#070b13 100%);color:var(--text);min-height:100vh;padding:0 0 92px;}
-button,select,textarea,input{font:inherit}.header{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid rgba(145,161,184,.12)}
-.logo{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;letter-spacing:.2px;color:#fff}.icon{width:44px;height:44px;background:linear-gradient(135deg,#6687ff,#3bd6cf);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 8px 26px #4266d544}
-.status{display:flex;align-items:center;gap:8px;font-size:13px;color:#71e2b7;background:#12352f;padding:8px 13px;border:1px solid #23584d;border-radius:30px}.dot{width:8px;height:8px;background:#3bd6a0;border-radius:50%;animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.35}}
-.container{padding:26px 22px;max-width:1180px;margin:0 auto}.msg{padding:14px 16px;border-radius:12px;margin-bottom:16px;font-size:14px;text-align:center;display:none}.msg.err{background:#451f2a;border:1px solid #8b354b;color:#ffc1cb;display:block}.msg.ok{background:#123b35;border:1px solid #267c68;color:#9cf1d7;display:block}
-#tabGen{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:20px;align-items:start}.card{background:linear-gradient(155deg,rgba(22,34,54,.97),rgba(13,22,37,.97));border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 18px 50px #0003;min-width:0}.card h3{margin-bottom:17px;font-size:17px;color:#f5f8ff;font-weight:750;display:flex;align-items:center;gap:8px}
-.quality{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.q{background:#111d30;border:1px solid #2a3b56;border-radius:14px;padding:15px 8px;text-align:center;cursor:pointer;transition:.2s}.q.active{border-color:var(--blue);background:linear-gradient(145deg,#253c69,#172b4c);box-shadow:0 0 0 2px #6d8cff22}.q .em{font-size:25px;display:block;margin-bottom:7px}.q .nm{font-size:14px;color:#fff;display:block;font-weight:700}.q .pr{font-size:12px;color:#ffd27b;margin-top:5px;display:block}.q .au{font-size:11px;margin-top:5px;display:block;color:#7ee8c5}.q .no{color:#8392a8}.hint{text-align:center;font-size:13px;color:#9eacc0;min-height:20px;margin:4px 0 12px}
-label{font-size:13px;color:#aebbd0;display:block;margin:15px 0 7px;font-weight:650}textarea,select{width:100%;background:#0b1423;border:1px solid #2c3d57;border-radius:12px;padding:13px 14px;color:#f5f7fb;font-size:14px;outline:none}textarea{min-height:118px;resize:vertical;line-height:1.7}textarea:focus,select:focus,input:focus{border-color:#7792ff;box-shadow:0 0 0 3px #7792ff20}
-.btn{width:100%;padding:15px;border:0;border-radius:13px;background:linear-gradient(105deg,#5f7fff,#4e9eea 55%,#38cbbd);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:16px;box-shadow:0 10px 28px #4776df35;transition:.2s}.btn:disabled{opacity:.5;cursor:not-allowed}.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
-.video{width:100%;border-radius:15px;margin-top:14px;display:none;background:#05080e;max-height:520px}.dl{display:none;width:100%;padding:13px;border:1px solid #327d70;border-radius:11px;background:#123b35;color:#a5f2dc;font-size:14px;font-weight:750;cursor:pointer;margin-top:10px;text-decoration:none;text-align:center}
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(9,15,26,.94);backdrop-filter:blur(18px);border-top:1px solid #27364d;display:flex;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:20}.tab{flex:1;text-align:center;cursor:pointer;color:#8392a8;font-size:13px;transition:.2s}.tab .t{font-size:21px;display:block;margin-bottom:3px}.tab.active{color:#8da6ff}
-.login{position:fixed;inset:0;background:radial-gradient(ellipse at top,#1b3154,#080d18 65%);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px}.login .box{background:#121e31;border:1px solid #2b3e5c;border-radius:22px;padding:30px;width:100%;max-width:370px;text-align:center;box-shadow:0 25px 80px #0007}.hidden{display:none!important}.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gal video{width:100%;border-radius:12px;background:#05080e}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.setting-group{background:#101c2e;border:1px solid #2a3a53;border-radius:12px;padding:12px}.setting-group label{margin-top:0;margin-bottom:8px}.setting-group select{background:#0a1321;border-radius:9px;padding:10px;font-size:14px}.pickbtn{width:100%;padding:16px;background:#0d192a;border:1px dashed #49617f;border-radius:13px;color:#b4c3d8;font-size:14px;text-align:center;cursor:pointer;transition:.2s}.pickbtn:hover{border-color:#7895ff;color:#a9baff}.imgprev{display:flex;align-items:center;gap:12px;background:#101c2e;border:1px solid #2a3a53;border-radius:12px;padding:10px;margin-top:9px}.imgprev img{width:68px;height:68px;object-fit:cover;border-radius:9px}.imgprev .rm{background:#542635;color:#ffc3ce;border:0;border-radius:8px;padding:8px 13px;font-size:13px;cursor:pointer}.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:7px;-webkit-overflow-scrolling:touch}.chip{flex-shrink:0;background:#101c2e;border:1px solid #30415c;border-radius:20px;padding:8px 14px;font-size:12px;color:#d5deeb;cursor:pointer;white-space:nowrap;transition:.2s}.chip.active{border-color:#7894ff;background:#23395e;color:#fff}.chip:hover{border-color:#7894ff}
-.progress-container{display:none;margin-top:16px;background:#0e1929;border:1px solid #2a3b55;border-radius:13px;padding:16px}.progress-container.active{display:block}.progress-bar{width:100%;height:8px;background:#293a54;border-radius:5px;overflow:hidden;margin:12px 0}.progress-fill{height:100%;background:linear-gradient(90deg,#3bd6a0,#6487ff);border-radius:5px;transition:width .3s;width:0%}.progress-text{font-size:14px;color:#c4d0e1;text-align:center}.progress-time{font-size:12px;color:#8c9bb1;text-align:center;margin-top:5px}@keyframes spin{to{transform:rotate(360deg)}}.spinner{width:23px;height:23px;border:3px solid #33445e;border-top-color:#7894ff;border-radius:50%;animation:spin 1s linear infinite;display:inline-block;vertical-align:middle;margin-left:8px}
-#tabGal{background:linear-gradient(155deg,rgba(22,34,54,.97),rgba(13,22,37,.97));border:1px solid var(--line);border-radius:20px;padding:22px;min-height:260px}#tabGal h3{margin-bottom:18px}#galEmpty{color:#93a2b8!important}
-@media(max-width:760px){.header{padding:16px 17px}.container{padding:18px 13px}#tabGen{grid-template-columns:1fr;gap:0}.card{padding:17px;border-radius:17px;margin-bottom:14px}.quality{gap:7px}.q{padding:12px 5px}.q .nm{font-size:12px}.q .pr{font-size:11px}.gal{grid-template-columns:1fr 1fr}.logo{font-size:18px}.icon{width:40px;height:40px}}
-@media(max-width:390px){.quality{grid-template-columns:repeat(3,minmax(0,1fr))}.q .em{font-size:22px}.q .nm{font-size:11px}.settings{grid-template-columns:1fr}}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>General AI — Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#172338;--line:#263650;--text:#f4f7fb;--muted:#9eacc2;--blue:#6487ff;--cyan:#39d4c5;--danger:#ff7777;--ok:#53d6a2;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c3156 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding-bottom:88px}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.wrap{width:min(100% - 28px,760px);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 22px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:.2px}.brandmark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 8px 28px #3b82f644;font-size:22px}.status{font-size:12px;color:var(--ok);display:flex;align-items:center;gap:7px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1px}.hero{padding:10px 0 18px}.hero h1{font-size:clamp(25px,6vw,36px);line-height:1.25;margin:8px 0}.hero p{color:var(--muted);margin:0;line-height:1.8;font-size:14px}.panel{background:linear-gradient(155deg,#142139f2,#0f1727f2);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 16px 45px #0003}.panel-title{font-size:16px;font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:8px}.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.model{border:1px solid var(--line);background:#101a2a;border-radius:15px;padding:13px 7px;color:var(--text);text-align:center;min-width:0}.model strong{display:block;font-size:13px;margin-top:5px}.model small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.model.active{border-color:var(--blue);background:linear-gradient(145deg,#233a67,#142b43);box-shadow:inset 0 0 0 1px #6487ff55}.field{margin-top:15px}.field label{display:block;color:#c2cde0;font-size:13px;font-weight:650;margin-bottom:8px}.field textarea,.field select,.field input[type=text],.password{width:100%;background:#0b1423;border:1px solid #30415c;color:var(--text);border-radius:13px;padding:13px;outline:none}.field textarea{min-height:125px;resize:vertical;line-height:1.7}.field textarea:focus,.field select:focus,.password:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6487ff22}.muted{color:var(--muted);font-size:12px;line-height:1.7}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.camera-list{display:flex;gap:8px;overflow:auto;padding:2px 0 5px}.chip{white-space:nowrap;border:1px solid var(--line);background:#101a2a;color:#c8d4e7;border-radius:30px;padding:8px 12px;font-size:12px}.chip.active{border-color:var(--cyan);color:#fff;background:#123b42}.upload{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border:1px dashed #4b6285;border-radius:13px;color:#c7d5eb;background:#0b1423;padding:12px;text-align:center}.preview-img{display:flex;align-items:center;gap:12px;margin-top:10px;background:#0b1423;padding:9px;border-radius:12px}.preview-img img{width:62px;height:62px;object-fit:cover;border-radius:9px}.preview-img button{border:0;background:#54242b;color:#ffd5d5;border-radius:9px;padding:8px 11px}.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;color:#07121c;font-weight:850;background:linear-gradient(100deg,#6b8aff,#38d6c4);box-shadow:0 10px 28px #3b82f633;margin-top:16px}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:#dce7f7;background:#16243a}.notice{display:none;padding:12px 14px;border-radius:12px;margin:12px 0;font-size:13px;line-height:1.7}.notice.show{display:block}.notice.error{background:#421e29;border:1px solid #87394a;color:#ffd2d7}.notice.success{background:#12382f;border:1px solid #24775e;color:#baf6dd}.progress{display:none;margin-top:16px;padding:14px;background:#0b1423;border:1px solid var(--line);border-radius:13px}.progress.show{display:block}.bar{height:8px;background:#263650;border-radius:10px;overflow:hidden;margin:10px 0}.bar>i{display:block;height:100%;width:5%;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}.result video{width:100%;max-height:520px;border-radius:14px;background:#000;margin-top:14px}.download{display:block;text-decoration:none;text-align:center;background:#1d3c65;color:#eaf2ff;padding:12px;border-radius:12px;margin-top:10px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery video{width:100%;border-radius:12px;background:#000}.empty{text-align:center;color:var(--muted);padding:24px 8px}.tabbar{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));background:#0b1220ed;border-top:1px solid #263650;backdrop-filter:blur(16px);display:flex;justify-content:center;gap:10px}.tab{flex:1;max-width:360px;border:1px solid transparent;border-radius:13px;padding:9px;color:var(--muted);background:transparent}.tab.active{color:#fff;background:#1a2c48;border-color:#30496d}.tab span{display:block;font-size:18px}.login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 20%,#1b3762,#090d18 65%)}.login-card{width:min(100%,390px);padding:28px 23px;border:1px solid #344767;border-radius:24px;background:#142139f2;box-shadow:0 25px 90px #0008;text-align:center}.login-card .brandmark{margin:0 auto 15px;width:58px;height:58px;font-size:27px}.login-card h1{font-size:25px;margin:0 0 6px}.login-card p{color:var(--muted);font-size:13px;margin:0 0 20px}.login-card .primary{margin-top:12px}.footnote{text-align:center;color:#71819b;font-size:11px;margin:20px 0}
+@media(min-width:650px){.wrap{width:min(100% - 44px,780px)}.panel{padding:22px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-  </head>
-  <body>
-
-    <div class="login" id="login">
-        <div class="box">
-              <div class="icon" style="margin:0 auto 14px">🎬</div>
-                  <h2 style="color:#fff;margin-bottom:6px">General ai</h2>
-                      <p style="color:#9ca3af;font-size:14px;margin-bottom:18px">أدخل كلمة المرور للدخول</p>
-                          <input type="password" id="pass" placeholder="كلمة المرور" style="width:100%;background:#1f2937;border:1px solid #374151;border-radius:10px;padding:12px;color:#fff;font-size:15px;font-family:inherit">
-                              <button class="btn" onclick="doLogin()">دخول</button>
-                                  <p id="lerr" style="color:#fca5a5;font-size:13px;margin-top:10px"></p>
-        </div>
-      </div>
-
-      <div id="app" class="hidden">
-          <div class="header">
-                <div class="logo"><div class="icon">🎬</div>General ai</div>
-                    <div class="status"><span class="dot"></span>متصل</div>
-          </div>
-
-            <div class="container">
-                  <div id="msg" class="msg"></div>
-
-                      <div id="tabGen">
-                              <div class="card">
-                                        <h3>🎯 اختر الجودة</h3>
-                                                <div class="quality">
-                                                            <div class="q" data-m="cinematic"><span class="em">🎥</span><span class="nm">سينمائي</span><span class="pr">$0.50</span><span class="au no">🔇 بدون صوت</span></div>
-                                                                      <div class="q active" data-m="audio"><span class="em">🔊</span><span class="nm">صوت+فيديو</span><span class="pr">$0.30</span><span class="au">🔊 مع صوت</span></div>
-                                                                                <div class="q" data-m="fast"><span class="em">⚡</span><span class="nm">سريع</span><span class="pr">$0.05</span><span class="au no">🔇 بدون صوت</span></div>
-                                                </div>
-                                                        <p class="hint" id="hint">🔊 هذا النموذج يولّد صوتاً متزامناً مع الفيديو</p>
-
-                                                                <label>🖼️ صورة مرجعية (اختياري)</label>
-                                                                        <div class="pickbtn" id="pickBtn" onclick="document.getElementById('imgFile').click()">➕ اضغط لاختيار صورة لتحريكها</div>
-                                                                                <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="pickImage(this)">
-                                                                                        <div class="imgprev hidden" id="imgPrev">
-                                                                                                    <img id="imgThumb" alt="">
-                                                                                                              <button class="rm" onclick="removeImage()">✕ إزالة الصورة</button>
-                                                                                        </div>
-
-                                                                                                <label>🎥 حركة الكاميرا</label>
-                                                                                                        <div class="chips" id="chips"></div>
-
-                                                                                                                <div class="settings">
-                                                                                                                            <div class="setting-group">
-                                                                                                                                          <label>⏱️ المدة</label>
-                                                                                                                                                      <select id="duration">
-                                                                                                                                                                      <option value="5">5 ثواني</option>
-                                                                                                                                                                                    <option value="10">10 ثواني</option>
-                                                                                                                                                      </select>
-                                                                                                                                                    </div>
-                                                                                                                                                              <div class="setting-group">
-                                                                                                                                                                            <label>📐 الدقة</label>
-                                                                                                                                                                                        <select id="resolution">
-                                                                                                                                                                                                        <option value="480p">480p</option>
-                                                                                                                                                                                                                      <option value="720p" selected>720p</option>
-                                                                                                                                                                                                                                    <option value="1080p">1080p</option>
-                                                                                                                                                                                        </select>
-                                                                                                                                                                                      </div>
-                                                                                                                                                                                    </div>
-                                                                                                                                                                                  </div>
-
-                                                                                                                                                                                        <div class="card">
-                                                                                                                                                                                                  <h3>✍️ وصف الفيديو</h3>
-                                                                                                                                                                                                          <textarea id="prompt" placeholder="اكتب وصفاً بالإنجليزية. أضف الأصوات أيضاً مثل: birds chirping, footsteps, music"></textarea>
-                                                                                                                                                                                                                  <button class="btn" id="genBtn" onclick="generate()">🎬 توليد الفيديو</button>
-                                                                                                                                                                                                                          
-                                                                                                                                                                                                                          <!-- Progress Bar -->
-                                                                                                                                                                                                                                <div class="progress-container" id="progressContainer">
-                                                                                                                                                                                                                                            <div class="progress-text" id="progressText">جارٍ التوليد...</div>
-                                                                                                                                                                                                                                                    <div class="progress-bar">
-                                                                                                                                                                                                                                                                  <div class="progress-fill" id="progressFill"></div>
-                                                                                                                                                                                                                                                    </div>
-                                                                                                                                                                                                                                                            <div class="progress-time" id="progressTime">الوقت المتبقي: جاري الحساب...</div>
-                                                                                                                                                                                                                                                  </div>
-                                                                                                                                                                                                                                                
-                                                                                                                                                                                                                                                        <video id="vid" class="video" controls></video>
-                                                                                                                                                                                                                                                              <a id="dl" class="dl">⬇️ تحميل الفيديو</a>
-                                                                                                                                                                                                                                                </div>
-                                                                                                                                                                                                                                              </div>
-                                                                                                                                                                                                                                            
-                                                                                                                                                                                                                                                <div id="tabGal" class="hidden">
-                                                                                                                                                                                        
+</head>
+<body>
+<div id="loginScreen" class="login">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brandmark">🎬</div><h1>General AI</h1><p>مرحباً بك في استوديو صناعة الفيديو بالذكاء الاصطناعي</p>
+    <input id="passwordInput" class="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required aria-label="كلمة المرور">
+    <button id="loginButton" class="primary" type="submit">دخول إلى الاستوديو</button>
+    <div id="loginError" class="muted" role="alert" style="color:#ff9da8;margin-top:12px;min-height:20px"></div>
+  </form>
+</div>
+<div id="appScreen" class="hidden">
+ <div class="wrap">
+  <header class="topbar"><div class="brand"><div class="brandmark">🎬</div><span>General AI</span></div><div class="status">استوديو الفيديو</div></header>
+  <section class="hero"><div class="eyebrow">CREATIVE VIDEO WORKSPACE</div><h1>حوّل أفكارك إلى مشاهد سينمائية</h1><p>اكتب وصف المشهد، اختر النموذج والإعدادات، ثم أنشئ الفيديو واحفظه في معرضك.</p></section>
+  <div id="globalMessage" class="notice" role="status"></div>
+  <main id="studioTab">
+   <section class="panel"><h2 class="panel-title">🎞️ اختر محرك التوليد</h2>
+    <div class="model-grid" id="modelChoices">
+     <button type="button" class="model" data-model="cinematic"><span style="font-size:23px">🎥</span><strong>سينمائي</strong><small>Hailuo · حركة واقعية</small></button>
+     <button type="button" class="model active" data-model="audio"><span style="font-size:23px">🔊</span><strong>صوت + فيديو</strong><small>Wan 2.5 · صوت متزامن</small></button>
+     <button type="button" class="model" data-model="fast"><span style="font-size:23px">⚡</span><strong>سريع</strong><small>Seedance · اقتصادي</small></button>
+    </div>
+    <p id="modelHint" class="muted" style="margin:12px 0 0">النموذج المحدد يدعم إنشاء فيديو مع صوت متزامن بحسب إعدادات المزود.</p>
+    <div class="field"><label for="promptInput">✍️ وصف المشهد</label><textarea id="promptInput" placeholder="صف الشخصية والحركة والمكان والإضاءة وأسلوب التصوير. يفضّل كتابة الوصف بالإنجليزية للحصول على أفضل توافق مع النموذج."></textarea><div class="muted">مثال: A farmer walking through a green field at sunrise, cinematic lighting, natural camera movement.</div></div>
+    <div class="field"><label>🎥 حركة الكاميرا</label><div class="camera-list" id="cameraChoices"></div></div>
+    <div class="field"><label>🖼️ صورة مرجعية (اختياري)</label><label class="upload" for="imageInput">＋ اختر صورة من هاتفك لتحريكها</label><input id="imageInput" type="file" accept="image/*" class="hidden"><div id="imagePreview" class="preview-img hidden"><img id="imageThumb" alt="معاينة الصورة"><div style="flex:1"><div style="font-size:13px">تم اختيار الصورة المرجعية</div><div class="muted">ستُرسل مع طلب التوليد</div></div><button type="button" id="removeImage">إزالة</button></div></div>
+    <div class="grid2"><div class="field"><label for="durationSelect">⏱️ مدة الفيديو</label><select id="durationSelect"><option value="5">5 ثوانٍ</option><option value="10">10 ثوانٍ</option></select></div><div class="field"><label for="resolutionSelect">✨ الدقة</label><select id="resolutionSelect"><option value="480p">480p</option><option value="720p" selected>720p</option><option value="1080p">1080p</option></select></div></div>
+    <div class="field"><label for="aspectSelect">📐 أبعاد الفيديو</label><select id="aspectSelect"><option value="16:9" selected>16:9 — أفقي</option><option value="9:16">9:16 — عمودي</option><option value="1:1">1:1 — مربع</option></select></div>
+    <button id="generateButton" class="primary" type="button">🎬 إنشاء الفيديو</button>
+    <div id="progressBox" class="progress"><div id="progressLabel">جارٍ تجهيز الطلب…</div><div class="bar"><i id="progressBar"></i></div><div id="progressDetail" class="muted">قد يستغرق التوليد عدة دقائق. لا تغلق الصفحة.</div></div>
+    <div id="resultBox" class="result hidden"><video id="resultVideo" controls playsinline></video><a id="downloadLink" class="download" href="#" download="general-ai-video.mp4">⬇️ فتح / تحميل الفيديو</a></div>
+   </section>
+  </main>
+  <section id="galleryTab" class="hidden"><div class="panel"><h2 class="panel-title">🖼️ أعمالي</h2><div id="galleryGrid" class="gallery"></div><div id="galleryEmpty" class="empty">لم تحفظ أي فيديو بعد. ابدأ بإنشاء أول فيديو.</div></div></section>
+  <p class="footnote">يتم حفظ سجل روابط الفيديو على هذا الجهاز فقط. احتفظ بنسخة محمّلة من أعمالك المهمة.</p>
+ </div>
+ <nav class="tabbar"><button id="studioTabButton" class="tab active" type="button"><span>✨</span>استوديو الفيديو</button><button id="galleryTabButton" class="tab" type="button"><span>▣</span>أعمالي</button></nav>
+</div>
+<script>
+'use strict';
+(() => {
+  // كلمة المرور المحلية الحالية مطابقة لإعداد المشروع الأصلي. هذه حماية واجهة فقط وليست نظام مصادقة آمنًا.
+  const APP_PASSWORD = 'ali1996ali';
+  const $ = (id) => document.getElementById(id);
+  const state = { model:'audio', camera:'none', image:null, predictionId:null, pollTimer:null, pollStarted:0, busy:false };
+  const cameraOptions = [
+    ['none','بدون حركة'],['dollyin','اقتراب Dolly in'],['zoomout','ابتعاد Zoom out'],['orbit','دوران Orbit'],
+    ['pan','تحريك Pan'],['track','تتبّع Tracking'],['handheld','كاميرا يدوية']
+  ];
+  const cameraPrompts = {
+    none:'', dollyin:', slow cinematic dolly-in toward the subject', zoomout:', smooth camera zoom-out revealing the scene',
+    orbit:', smooth cinematic orbit around the subject', pan:', smooth horizontal camera pan',
+    track:', cinematic tracking shot following the subject', handheld:', subtle natural handheld camera movement'
+  };
+  function message(text, kind='error') {
+    const el=$('globalMessage'); el.textContent=text; el.className='notice show '+kind;
+    if(!text) el.className='notice';
+  }
+  function setProgress(percent,label,detail) {
+    $('progressBox').classList.add('show'); $('progressBar').style.width=Math.max(3,Math.min(100,percent))+'%';
+    $('progressLabel').textContent=label; $('progressDetail').textContent=detail||'';
+  }
+  function switchTab(which) {
+    const studio=which==='studio'; $('studioTab').classList.toggle('hidden',!studio); $('galleryTab').classList.toggle('hidden',studio);
+    $('studioTabButton').classList.toggle('active',studio); $('galleryTabButton').classList.toggle('active',!studio);
+    if(!studio) loadGallery(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function renderCameraOptions() {
+    const host=$('cameraChoices');
+    cameraOptions.forEach(([key,label])=>{const b=document.createElement('button');b.type='button';b.className='chip'+(key==='none'?' active':'');b.textContent=label;b.addEventListener('click',()=>{state.camera=key;host.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');});host.appendChild(b);});
+  }
+  function chooseModel(model) {
+    state.model=model; document.querySelectorAll('.model').forEach(b=>b.classList.toggle('active',b.dataset.model===model));
+    $('modelHint').textContent = model==='audio' ? 'Wan 2.5: خيار الفيديو المصحوب بصوت، وفق دعم النموذج.' : model==='cinematic' ? 'Hailuo: خيار للحركة السينمائية. قد يختلف الحد الأقصى للمدة والدقة حسب النموذج.' : 'Seedance Lite: خيار سريع واقتصادي. قد تكون بعض الدقات محدودة من المزود.';
+  }
+  function readStoredVideos(){try{const x=JSON.parse(localStorage.getItem('generalAI.videos')||'[]');return Array.isArray(x)?x.filter(v=>typeof v==='string'):[]}catch(_){return []}}
+  function saveVideo(url){const items=[url,...readStoredVideos().filter(x=>x!==url)].slice(0,30);try{localStorage.setItem('generalAI.videos',JSON.stringify(items))}catch(_){message('تعذّر حفظ سجل المعرض في مساحة التخزين المحلية. حمّل الفيديو إلى هاتفك.','error')}loadGallery()}
+  function loadGallery(){const host=$('galleryGrid');host.replaceChildren();const items=readStoredVideos();$('galleryEmpty').classList.toggle('hidden',items.length>0);items.forEach((url,index)=>{const card=document.createElement('div');const video=document.createElement('video');video.src=url;video.controls=true;video.playsInline=true;video.preload='metadata';const link=document.createElement('a');link.className='download';link.href=url;link.download=`general-ai-${index+1}.mp4`;link.textContent='⬇️ تحميل';card.append(video,link);host.appendChild(card);});}
+  function compressImage(file){return new Promise((resolve,reject)=>{const objectUrl=URL.createObjectURL(file);const img=new Image();img.onload=()=>{URL.revokeObjectURL(objectUrl);const max=1280;let w=img.naturalWidth,h=img.naturalHeight;if(w>max||h>max){const scale=Math.min(max/w,max/h);w=Math.round(w*scale);h=Math.round(h*scale);}const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');if(!ctx){reject(new Error('تعذر تجهيز الصورة.'));return;}ctx.drawImage(img,0,0,w,h);let quality=.84,data=canvas.toDataURL('image/jpeg',quality);while(data.length>1400000&&quality>.4){quality-=.1;data=canvas.toDataURL('image/jpeg',quality);}if(data.length>1800000){reject(new Error('تعذر ضغط الصورة إلى حجم مناسب. اختر صورة أصغر.'));return;}resolve(data);};img.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error('تعذرت قراءة الصورة.'));};img.src=objectUrl;});}
+  async function handleImage(file){if(!file)return;if(!file.type.startsWith('image/')){message('يرجى اختيار ملف صورة صالح.');return;}if(file.size>20*1024*1024){message('حجم الصورة أكبر من 20 ميغابايت. اختر صورة أصغر.');return;}try{const data=await compressImage(file);state.image=data;$('imageThumb').src=data;$('imagePreview').classList.remove('hidden');message('تم تجهيز الصورة المرجعية وضغطها بنجاح.','success');}catch(e){message(e.message)}}
+  function clearImage(){state.image=null;$('imageInput').value='';$('imageThumb').removeAttribute('src');$('imagePreview').classList.add('hidden')}
+  async function parseResponse(response){const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{}}catch(_){throw new Error('استجابة غير مفهومة من الخادم ('+response.status+').')}if(!response.ok)throw new Error(data.error||data.message||('حدث خطأ من الخادم: '+response.status));return data;}
+  async function generate(){
+    if(state.busy)return;const base=$('promptInput').value.trim();if(!base){message('اكتب وصف المشهد أولاً.');$('promptInput').focus();return;}
+    state.busy=true;const button=$('generateButton');button.disabled=true;button.textContent='⏳ جارٍ إرسال الطلب…';$('resultBox').classList.add('hidden');message('','');setProgress(8,'جارٍ إرسال طلب التوليد…','يتم إرسال الطلب إلى مزود التوليد المرتبط بالتطبيق.');
+    const payload={model:state.model,prompt:base+(cameraPrompts[state.camera]||''),duration:$('durationSelect').value,resolution:$('resolutionSelect').value,aspect:$('aspectSelect').value,image:state.image};
+    try{
+      const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await parseResponse(response);
+      if(!data.id)throw new Error('لم يُرجع الخادم رقم مهمة التوليد.');state.predictionId=data.id;state.pollStarted=Date.now();setProgress(15,'تم قبول الطلب ✓','بدأ التوليد. اترك الصفحة مفتوحة حتى يكتمل الفيديو.');await pollStatus();
+    }catch(error){message(error.message||'تعذر بدء التوليد.');finishGeneration();}
+  }
+  async function pollStatus(){
+    if(!state.predictionId)return;
+    try{
+      const response=await fetch('/api/generate?action=status&id='+encodeURIComponent(state.predictionId),{cache:'no-store'});const data=await parseResponse(response);
+      const elapsed=Math.floor((Date.now()-state.pollStarted)/1000);const percent=Math.min(94,18+Math.floor(elapsed/12));
+      if(data.status==='succeeded'&&data.video){$('resultVideo').src=data.video;$('downloadLink').href=data.video;$('resultBox').classList.remove('hidden');setProgress(100,'اكتمل إنشاء الفيديو بنجاح ✓','يمكنك مشاهدة الفيديو أو فتح رابط التحميل.');saveVideo(data.video);message('تم إنشاء الفيديو بنجاح.','success');finishGeneration();return;}
+      if(data.status==='failed'){throw new Error(data.error||'فشل مزود التوليد في إنشاء الفيديو.');}
+      if(elapsed>20*60)throw new Error('استغرق التوليد وقتاً أطول من المتوقع. تحقق من المعرض أو حالة المهمة لاحقاً.');
+      setProgress(percent,'جارٍ إنشاء الفيديو…',`مضت ${Math.floor(elapsed/60)} دقيقة و${elapsed%60} ثانية. قد يستغرق الأمر عدة دقائق.`);
+      state.pollTimer=setTimeout(pollStatus,5000);
+    }catch(error){message(error.message||'حدث خطأ أثناء متابعة التوليد.');finishGeneration();}
+  }
+  function finishGeneration(){state.busy=false;state.predictionId=null;if(state.pollTimer)clearTimeout(state.pollTimer);state.pollTimer=null;$('generateButton').disabled=false;$('generateButton').textContent='🎬 إنشاء الفيديو';}
+  function login(event){event.preventDefault();const input=$('passwordInput');if(input.value===APP_PASSWORD){$('loginError').textContent='';$('loginScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');try{sessionStorage.setItem('generalAI.unlocked','1')}catch(_){}loadGallery();}else{$('loginError').textContent='كلمة المرور غير صحيحة. حاول مرة أخرى.';input.select();}}
+  $('loginForm').addEventListener('submit',login);
+  $('passwordInput').addEventListener('input',()=>$('loginError').textContent='');
+  $('modelChoices').addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(b)chooseModel(b.dataset.model)});
+  $('imageInput').addEventListener('change',e=>handleImage(e.target.files&&e.target.files[0]));
+  $('removeImage').addEventListener('click',clearImage);$('generateButton').addEventListener('click',generate);
+  
